@@ -378,20 +378,27 @@
             transform: translate(1px, -1px);
         }
 
-        .blurb-segment a {
-            color: var(--text-main);
-            text-decoration: none;
-            background-image: linear-gradient(#ffffff, #ffffff);
-            background-repeat: no-repeat;
-            background-position: 0 100%;
-            background-size: 0 1px;
-            transition: color 0.2s ease, background-size 0.2s ease;
-        }
+    .blurb-segment a {
+        color: var(--text-main);
+        text-decoration: none;
+        background-image: linear-gradient(#ffffff, #ffffff);
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 100% 1px;   /* underlined at rest */
+        transition: color 0.2s ease;
+    }
 
-        .blurb-segment a:hover {
-            color: #ffffff;
-            background-size: 100% 1px;
-        }
+    .blurb-segment a:hover {
+        color: #ffffff;
+        animation: redraw-underline 0.6s ease;
+    }
+
+    @keyframes redraw-underline {
+        0%     { background-size: 100% 1px; background-position: 100% 100%; }
+        50%    { background-size: 0 1px;    background-position: 100% 100%; }
+        50.1%  { background-size: 0 1px;    background-position: 0 100%; }
+        100%   { background-size: 100% 1px; background-position: 0 100%; }
+    }
 
         .blurb-segment a:visited {
             color: var(--text-main);
@@ -536,7 +543,7 @@
 
         <!-- Brand/Institution Logo Section -->
         <section class="trusted-logos">
-            <h2 class="logos-title">Key Engagements & Institutional Impact</h2>
+            <h2 class="section-title">Key Engagements</h2>
             <div class="logos-container">
                 <!-- Google DeepMind -->
                 <div class="logo-item"><img src="images/logo/googledeepmind-logo.svg"></div>
@@ -580,7 +587,7 @@
                     <h3 class="project-title">Gemini on Peripherals & Google Duplex</h3>
                     <div class="blurb-segment">
                         <span class="blurb-label">Gemini on Peripherals</span>
-                        I pioneered the world's first interaction design patterns for embedding agentic AI onto peripheral devices. As UX lead, I set the blueprint for Google Gemini across the <a href="https://youtu.be/_Ve_Mk4I0Zs?si=P3ush3Rggkn8U3i8&t=14" target="_blank">Pixel Watch</a>, <a href="https://youtu.be/2c9xqfen04Y?si=HDtxicFIWybayajM" target="_blank">Galaxy Watch,</a> <a href="https://youtu.be/tbM122Qe-lk?si=jOyHv0A1muwjdzyC" target="_blank">Android Auto</a> and <a href="https://youtu.be/jpxLZyY5GMk?si=736p_IJhjLSuLR45" target="_blank">smart glasses,</a> resolving conversational and hardware constraints with no prior precedent. I engineered the core foundations of this new paradigm: voice-only consent flows that bypass the phone, graceful offline behaviors, frictionless out-of-the-box setup, and the global migration framework from Google Assistant to Gemini.
+                        I pioneered the world's first interaction design patterns for embedding agentic AI onto peripheral devices. As UX lead, I set the blueprint for Google Gemini across the <a href="https://youtu.be/_Ve_Mk4I0Zs?si=P3ush3Rggkn8U3i8&t=14" target="_blank">Pixel Watch</a>, <a href="https://youtu.be/2c9xqfen04Y?si=HDtxicFIWybayajM" target="_blank">Galaxy Watch,</a> <a href="https://youtu.be/tbM122Qe-lk?si=jOyHv0A1muwjdzyC" target="_blank">Android Auto</a> and <a href="https://youtu.be/jpxLZyY5GMk?si=736p_IJhjLSuLR45" target="_blank">intelligent eyewear,</a> resolving conversational and hardware constraints with no prior precedent. I engineered the core foundations of this new paradigm: voice-only consent flows that bypass the phone, graceful offline behaviors, frictionless out-of-the-box setup, and the global migration framework from Google Assistant to Gemini.
                     </div>
                     <div class="blurb-segment">
                         <span class="blurb-label">Google Duplex</span>
