@@ -31,7 +31,7 @@
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             /* Subtle futuristic dot-matrix background */
-            background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
             background-size: 32px 32px;
             background-attachment: fixed;
         }
@@ -47,7 +47,7 @@
             z-index: 9999;
             background: radial-gradient(
                 600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(255, 255, 255, 0.04),
+                rgba(255, 255, 255, 0.08),
                 transparent 40%
             );
             transition: opacity 0.3s ease;
@@ -706,7 +706,7 @@
     </main>
 
     <footer style="padding-bottom: 4rem; border-top: 1px solid var(--border); padding-top: 2.5rem; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem;">
-        <div>&copy; 2026 Prakarn Nisarat.</div>
+        <div>&copy; <span id="copyright-year">2026</span> Prakarn Nisarat.</div>
         <div>//Intentionally absent from social media.</div>
     </footer>
 
@@ -720,6 +720,7 @@
                 glow.style.setProperty('--mouse-y', `${e.clientY}px`);
             }
         });
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
